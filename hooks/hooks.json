@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "neural-seam hook session-start" }
+          { "type": "command", "command": "neural-seam hook session-start --host claude" }
         ]
       }
     ],

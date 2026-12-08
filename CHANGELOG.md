@@ -6,6 +6,20 @@ Notable changes to the Neural Seam plugin for Claude Code. Format based on
 Entries are newest first and record what you can notice when you install or update: new behaviour,
 fixes, security changes, compatibility changes, and anything you have to do by hand.
 
+## [0.7.0] - 2026-12-08
+
+### Changed
+
+- **Opening a session sets up the project's harness for Claude Code.** The `SessionStart` hook now
+  runs `neural-seam hook session-start --host claude`. In a directory bound to a Neural Seam
+  project, the runtime writes the Claude Code files of the project's harness when they are missing
+  or out of date, and a project that is already set up opens without writing anything. In a
+  directory with existing code and no project, the session explains that `neural-seam import` would
+  create the project and asks you before anything runs. In an empty directory it shows where to
+  create the project. Any failure leaves the session opening as before, with the status line.
+  This needs a `neural-seam` runtime that knows `--host`; an older runtime ignores the flag and
+  shows the status line as before.
+
 ## [0.6.1] - 2026-10-20
 
 ### Changed
