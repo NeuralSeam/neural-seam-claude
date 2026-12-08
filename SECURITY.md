@@ -46,12 +46,12 @@ Vulnerabilities in Claude Code itself belong to Anthropic.
 ## What the hooks do
 
 This plugin registers four Claude Code lifecycle hooks, so it is worth stating plainly what they
-are. All four run the `neural-seam` binary from your `PATH`. Three of them **make no network call**;
-the design-context hook makes exactly one, described in its row.
+are. All four run the `neural-seam` binary from your `PATH`. Two of them **make no network call**;
+the session-start and design-context hooks call Neural Seam, as described in their rows.
 
 | Event | Command | Effect you can observe |
 | --- | --- | --- |
-| `SessionStart` | `neural-seam hook session-start` | Prints a one-line status of the project bound to this directory. |
+| `SessionStart` | `neural-seam hook session-start --host claude` | Checks the project bound to this directory against Neural Seam and, when the Claude Code files of its harness are missing or out of date, writes them into the project. Prints one or two lines with the outcome and the next step. Time-bounded; on any failure it prints the status line alone and the session opens as usual. It never imports a project or creates anything in Neural Seam. |
 | `PreToolUse` | `neural-seam hook pre-tool-use` | Can decline a tool call that would write while a read-only review is in progress. It does not modify your files. |
 | `PreToolUse` | `neural-seam hook design-context` | On the first write to a frontend file in a session, reads your project's Design System from Neural Seam (one request) and hands it to the agent as context. Once per session, time-bounded, never declines a tool call, and does nothing when no design is set or the request fails. |
 | `Stop` | `neural-seam hook stop` | Records session state locally. Time-bounded, and does not delay shutdown. |

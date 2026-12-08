@@ -95,7 +95,7 @@ const MCP_SERVER_ARGS = ["serve", "--project-from-cwd"];
 // design-context rides on PreToolUse: with the plugin installed, `connect` removes the per-project
 // hooks, so a command missing here never runs for anyone who has the plugin.
 const HOOK_EVENTS = {
-  SessionStart: ["session-start"],
+  SessionStart: ["session-start --host claude"],
   PreToolUse: ["pre-tool-use", "design-context"],
   Stop: ["stop"],
 };
